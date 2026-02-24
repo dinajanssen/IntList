@@ -1,10 +1,10 @@
 package intlist;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
-
-import fsc4jtest.MyMzth;
 
 class IntListTest {
 
@@ -24,7 +24,7 @@ class IntListTest {
 		assertEquals(1, myIntList.intAt(0));
 		assertArrayEquals(new int[] {0, 2, 7, 8}, myIntegers);
 		
-		int[] myInt = {};
+		//int[] myInt = {};
 		//IntList myShortList = new IntList(myInt);
 		//myShortList.intDelete();
 		assertThrows(IllegalArgumentException.class, () -> new IntList(null));
@@ -34,6 +34,7 @@ class IntListTest {
 		els[0] = 39;
 		els[1] = 100;
 		assertArrayEquals(new int[] {1,3,7,8}, myIntList.getElements());
+		//assertEquals(999, 1); 
 		
 		
 	}

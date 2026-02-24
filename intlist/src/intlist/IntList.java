@@ -1,7 +1,5 @@
 package intlist;
 
-import java.util.stream.IntStream;
-
 /**
  * Elke instantie van deze klasse slaat een reeks int-waarden op. 
  */
@@ -26,6 +24,7 @@ public class IntList {
 		Node node = head;
 		while (node.next != null) {
 			counter += 1;
+			node = node.next;
 		}
 		return counter;
 	}
@@ -102,7 +101,7 @@ public class IntList {
 	
 	public void intDelete() {
 		Node tail = head;
-		for (int i =0; i < getLength()-1; i++) {
+		for (int i =0; i < getLength()-2; i++) {
 			tail = tail.next;
 		}
 		tail.next = null;
