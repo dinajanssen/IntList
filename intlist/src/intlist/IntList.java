@@ -7,25 +7,39 @@ import java.util.stream.IntStream;
  */
 public class IntList {
 	/**
-	 * @invar | elements != null
+	 * 
 
 	 * 
 	 * @representationObject
 	 */
-	private int[] elements;
-
-
-	
+	private Node head;
+	/**
+	 * @pre | head != null
+	 * 
+	 * @return
+	 */
 	public int getLength() {
-		return elements.length;
+		if (head == null) {
+			return 0;
+		}
+		int counter = 1;
+		Node node = head;
+		while (node.next != null) {
+			counter += 1;
+		}
+		return counter;
 	}
 	/**
-	 * @pre | i >= 0 && i < getLength() 
+	 * @pre | ind >= 0 && ind < getLength() 
 	 * 
 	 */
 	
-	public int intAt(int i) {
-		return elements[i];
+	public int intAt(int ind) {
+		Node node = head;
+		for (int i =0; i<ind; i++) {
+			node = node.next;
+		}
+		return node.value;
 	}
 	
 	/**
@@ -34,8 +48,15 @@ public class IntList {
 	 * @post | result.length == getLength()
 	 */
 	public int[] getElements() {
-		return elements.clone();
+		int[] result = new int[getLength()];
+		Node node = head;
+		for (int i=0; i<getLength(); i++) {
+			result[i] = node.value;
+			node = node.next;
+		}
+		return result.clone();
 	}
+	
 	public IntList (int[] elements) {
 		if (elements == null) {
 			throw new IllegalArgumentException();
@@ -43,41 +64,49 @@ public class IntList {
 		//if(IntStream.range(0, elements.length).anyMatch(i-> elements[i] == null)) {
 			//throw new IllegalArgumentException();
 		//}
-		
-		this.elements = elements.clone();
+		Node head = new Node(elements[0]);
+		Node current = head;
+		for (int i =1; i < elements.length; i++ ) {
+			current.next = new Node(elements[i]);
+			current = current.next;
+		}
+		this.head = head;
 	}
 	
 	/**
 	 * 
 	 * @post | getLength() == old(getLength())+1
-	 * @post | IntStream.range(0, old(getLength())).allMatch(i -> elements[i] == old(elements[i]));
+	 * @post | 
 	 * @mutates | this
 	 * @post | intAt(old(getLength())) == a
 	 *
 	 */
 	public void intAppend(int a) {
-		int n = this.getLength();
-		int[] result = new int[n+1];
-		for (int i=0; i < n; i++) {
-			result[i] = elements[i];
+		if (head == null) {
+			head = new Node(a);
 		}
-		result[n] = a;
-		elements = result;
+		Node na = new Node(a);
+		Node tail = head;
+		while (tail.next != null) {
+			tail = tail.next;
+		}
+		tail.next = na;
+		
 	}
 	/**
 	 * @pre | getLength() > 0 
 	 * @post | getLength() == old(getLength()) - 1
 	 * @mutates | this
-	 * @post | IntStream.range(0, old(getLength())-1).allMatch(i -> elements[i] == old(elements[i]));
 	 * 
 	 */
 	
 	public void intDelete() {
-		int[] result = new int[getLength()-1];
-		for (int i=0; i < getLength()-1; i++) {
-			result[i] = elements[i];
+		Node tail = head;
+		for (int i =0; i < getLength()-1; i++) {
+			tail = tail.next;
 		}
-		elements = result;
+		tail.next = null;
+	
 	}
 
 }
