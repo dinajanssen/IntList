@@ -1,11 +1,11 @@
 package intlist;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
-
+// tip volgende keer aparte tests maken per module
 class IntListTest {
 
 	@Test
@@ -15,6 +15,7 @@ class IntListTest {
 		assertEquals(4, myIntList.getLength());
 		myIntList.intAppend(9);
 		assertEquals(5, myIntList.getLength());
+		assertArrayEquals(new int[] {1, 3, 7, 8, 9}, myIntList.getElements());
 		myIntList.intDelete();
 		assertEquals(4, myIntList.getLength());
 		// Test op representation exposure 
@@ -24,6 +25,11 @@ class IntListTest {
 		assertEquals(1, myIntList.intAt(0));
 		assertArrayEquals(new int[] {0, 2, 7, 8}, myIntegers);
 		
+		//Test op representation exposure
+		int intValue = myIntList.intAt(0);
+		intValue = 800;
+		assertEquals(1, myIntList.intAt(0));
+		assertEquals(800, intValue);
 		//int[] myInt = {};
 		//IntList myShortList = new IntList(myInt);
 		//myShortList.intDelete();
@@ -36,6 +42,7 @@ class IntListTest {
 		assertArrayEquals(new int[] {1,3,7,8}, myIntList.getElements());
 		//assertEquals(999, 1); 
 		
+		// aparte void testRepresentationExposure
 		
 	}
 
